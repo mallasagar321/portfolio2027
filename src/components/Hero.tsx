@@ -85,7 +85,7 @@ export default function Hero({ onStartTour }: HeroProps) {
               <div className={hasPhoto ? "portrait-image portrait-image-photo" : "portrait-image"}>
                 <img
                   className={hasPhoto ? "real-photo" : ""}
-                  src={hasPhoto ? profile.photo : "/profile-placeholder.webp"}
+                  src={hasPhoto ? profile.photo : "./profile-placeholder.webp"}
                   width="850"
                   height="850"
                   fetchPriority="high"
