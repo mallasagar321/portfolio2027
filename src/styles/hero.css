@@ -1,0 +1,336 @@
+/* ==========================================================================
+   hero.css
+   Hero section (intro text + profile card) and the "current focus" strip below it.
+   ========================================================================== */
+
+.hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-line);
+  scroll-margin-top: var(--header-height);
+  background: radial-gradient(ellipse at 82% 43%, var(--c211441) 0, var(--c111022) 36%, transparent 67%), var(--c0a0a11);
+}
+/* Subtle grid lines that fade out away from the portrait (mask-image) */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--c9786ca12) 1px, transparent 1px),
+    linear-gradient(to right, var(--c9786ca12) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 75% 48%, black, transparent 75%);
+}
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5.5vw, 92px);
+  min-height: 644px;
+  padding-block: 57px 54px;
+}
+.hero-text {
+  min-width: 0;
+  animation: arrive 0.65s ease-out both;
+}
+.status {
+  width: fit-content;
+  border: 1px solid var(--c3e315b);
+  border-radius: 100px;
+  padding: 7px 11px;
+  color: var(--cddd0ff);
+  background: var(--c1b142b);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.status span,
+.portrait-top i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ca784ff);
+  box-shadow: 0 0 11px var(--ca47bff);
+}
+.hero-intro {
+  margin-top: 24px;
+  color: var(--cc6bdde);
+  font-size: 1.07rem;
+}
+.hero-intro strong {
+  font-weight: 700;
+  color: var(--color-paper);
+}
+.hero h1 {
+  margin-top: 12px;
+  font-size: clamp(2.65rem, 4.7vw, 4.65rem);
+  line-height: 0.99;
+  font-weight: 700;
+  letter-spacing: -0.066em;
+}
+/* Gradient-coloured text: the gradient is clipped to the letters */
+.hero h1 span {
+  display: block;
+  background: linear-gradient(106deg, var(--cbf9cff) 1%, var(--ca99bff) 47%, var(--c8ca7ff) 99%);
+  color: transparent;
+  background-clip: text;
+}
+.hero-description {
+  max-width: 475px;
+  margin-top: 21px;
+  font-size: 1.04rem;
+  line-height: 1.67;
+  color: var(--color-muted);
+}
+.hero-actions {
+  margin-top: 24px;
+}
+.hero-text .socials {
+  margin-top: 15px;
+}
+.hero-visual {
+  min-width: 0;
+  width: 100%;
+  max-width: 490px;
+  justify-self: end;
+  animation: arrive 0.85s 0.08s ease-out both;
+}
+.portrait-frame {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--c453660);
+  background: linear-gradient(150deg, var(--c20173490), var(--c10101bd9) 58%);
+  border-radius: 17px;
+  box-shadow:
+    0 20px 80px var(--c05040980),
+    inset 0 1px var(--c775fa23b);
+  padding: 16px;
+}
+.portrait-top {
+  height: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--cbfb0e9);
+}
+.portrait-top span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.portrait-image {
+  aspect-ratio: 1.17;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--c08070f);
+  margin-top: 10px;
+  border: 1px solid var(--c302548);
+}
+.portrait-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.portrait-data {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--c171325da);
+  border: 1px solid var(--c302642);
+  border-radius: var(--radius-md);
+}
+.portrait-data strong,
+.portrait-data div span {
+  display: block;
+}
+.portrait-data strong {
+  font: 700 1.15rem var(--font-display);
+}
+.portrait-data div span {
+  color: var(--cb7adcf);
+  font-size: 0.78rem;
+  margin-top: 1px;
+}
+.location {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 0.76rem var(--font-mono);
+  color: var(--ccdbcfc);
+  background: var(--c251a3c);
+  border: 1px solid var(--c423060);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+/* Four glowing corner brackets that frame the profile card */
+.corner {
+  position: absolute;
+  z-index: 1;
+  width: 17px;
+  height: 17px;
+  border: solid var(--ca98aea);
+  pointer-events: none;
+}
+.corner-tl {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+  border-radius: 16px 0 0 0;
+}
+.corner-tr {
+  top: -1px;
+  right: -1px;
+  border-width: 1px 1px 0 0;
+  border-radius: 0 16px 0 0;
+}
+.corner-bl {
+  bottom: -1px;
+  left: -1px;
+  border-width: 0 0 1px 1px;
+  border-radius: 0 0 0 16px;
+}
+.corner-br {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+  border-radius: 0 0 16px 0;
+}
+.image-meta {
+  color: var(--ca79ac1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px 9px;
+  margin: 12px 2px 0;
+  font-size: 0.63rem;
+}
+.focus-strip {
+  background: var(--c0e0e18);
+  border-bottom: 1px solid var(--color-line);
+}
+.strip-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px clamp(16px, 3vw, 46px);
+  min-height: 66px;
+  flex-wrap: wrap;
+  padding-block: 9px;
+}
+.strip-label {
+  color: var(--cbca5f0);
+  padding-right: 18px;
+  border-right: 1px solid var(--c403450);
+}
+.strip-item,
+.strip-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.strip-item {
+  font-size: 0.86rem;
+  color: var(--cd3cbe7);
+}
+.strip-item svg,
+.strip-scroll {
+  color: var(--color-accent);
+}
+.strip-scroll {
+  margin-left: auto;
+  min-height: 36px;
+}
+
+@media (max-width: 1100px) {
+  .hero-layout {
+    min-height: 560px;
+  }
+  .hero h1 {
+    font-size: clamp(2.65rem, 5.8vw, 4.5rem);
+  }
+}
+
+@media (max-width: 750px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 39px 34px;
+  }
+  .hero h1 {
+    font-size: clamp(2.55rem, 8.5vw, 4.1rem);
+  }
+  .hero-visual {
+    justify-self: start;
+    max-width: 450px;
+  }
+  .hero::before {
+    mask-image: radial-gradient(ellipse at 60% 52%, black, transparent 75%);
+  }
+  .strip-inner {
+    gap: 8px 17px;
+    padding-block: 12px;
+  }
+  .strip-label {
+    width: 100%;
+    border: 0;
+  }
+  .strip-scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-break {
+    display: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .portrait-data {
+    padding: 8px;
+  }
+  .hero h1 {
+    font-size: 2.38rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Profile photograph
+   The photo fills the existing portrait frame without being stretched:
+   object-fit: cover crops it, object-position keeps the face in view.
+   -------------------------------------------------------------------------- */
+.portrait-image img {
+  transition: transform 0.5s ease;
+}
+
+.portrait-image-photo {
+  border-color: var(--c6b52a3);
+  box-shadow:
+    0 10px 30px var(--c00000088),
+    0 0 24px var(--c8a5cff33);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.portrait-image img.real-photo {
+  object-position: center 22%;
+}
+
+/* Hover: slow zoom on the image and a stronger violet glow around the frame */
+.portrait-frame:hover .portrait-image img {
+  transform: scale(1.04);
+}
+
+.portrait-frame:hover .portrait-image-photo {
+  border-color: var(--color-violet-hover);
+  box-shadow:
+    0 12px 36px var(--c000000aa),
+    0 0 32px var(--c8a5cff66);
+}

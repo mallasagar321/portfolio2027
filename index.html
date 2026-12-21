@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- figma:head-start -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Sagar Malla’s Computer Engineering portfolio, featuring web development, design, AI, and IoT projects."
+    />
+    <meta name="theme-color" content="#0a0a11" />
+    <script>
+      // Apply the saved theme before the page paints so there is no dark/light flash.
+      try {
+        var t = localStorage.getItem("portfolio-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <meta name="author" content="Sagar Malla" />
+
+    <!-- Link previews (LinkedIn, WhatsApp, Facebook, X/Twitter) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sagar Malla — Computer Engineering Portfolio" />
+    <meta
+      property="og:description"
+      content="Web applications, machine learning and IoT projects by Sagar Malla, a B.Tech Computer Engineering student."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Sagar Malla — Computer Engineering Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Web applications, machine learning and IoT projects by Sagar Malla."
+    />
+
+    <!-- Structured data that helps search engines understand who this page is about -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sagar Malla",
+        "jobTitle": "Computer Engineering student and full-stack developer",
+        "email": "mailto:mallazsagar2063@gmail.com",
+        "sameAs": [
+          "https://github.com/mallasagar321",
+          "https://www.linkedin.com/in/sagar-malla-2b1a8627a/",
+          "https://www.instagram.com/v_elvetedge/"
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/portfolio-icon.svg" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/icon-192.png" />
+    <title>Sagar Malla — Computer Engineering Portfolio</title>
+    <!-- figma:head-end -->
+  </head>
+  <body>
+    <!-- figma:body-start -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- figma:body-end -->
+  </body>
+</html>

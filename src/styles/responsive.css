@@ -1,0 +1,185 @@
+/* ==========================================================================
+   responsive.css
+   Final responsiveness pass. Imported LAST in main.tsx so it can refine the other files.
+   Breakpoints follow AGENTS.md: 1100px, 750px, 520px, 350px.
+     1. Viewport and notch safety       4. Typography
+     2. Touch targets and tap behaviour 5. Images, long content, short screens
+     3. Header and floating buttons     6. Very wide screens
+   ========================================================================== */
+
+/* ---------- 1. Viewport and notch safety ---------- */
+.site {
+  min-height: 100vh;
+  min-height: 100dvh; /* phone browsers: 100vh is taller than the visible area */
+}
+.topbar {
+  padding-top: env(safe-area-inset-top, 0px); /* only non-zero in installed PWAs / notched phones */
+}
+@media (max-width: 750px) {
+  .wrap {
+    width: calc(
+      100% - 2 * max(17px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))
+    );
+  }
+}
+
+/* ---------- 2. Touch targets and tap behaviour ---------- */
+a,
+button,
+summary,
+select,
+label {
+  touch-action: manipulation; /* removes the double-tap-to-zoom delay */
+}
+
+/* Phones, tablets and any touch screen: every control is at least 44 x 44 CSS px (WCAG 2.5.5) */
+@media (pointer: coarse), (max-width: 750px) {
+  .button,
+  .button-small,
+  .icon-button,
+  .text-link,
+  .copy-email,
+  .strip-scroll,
+  .filters button,
+  .project-select select,
+  .project-search {
+    min-height: 44px;
+  }
+  .icon-button {
+    width: 44px;
+    min-width: 44px;
+  }
+  .filters button {
+    min-width: 44px; /* short labels such as "All" */
+  }
+  .project-search input {
+    align-self: stretch; /* the whole box is the tap area, not just the text line */
+    min-height: 44px;
+  }
+  .contact-form :is(input, textarea) {
+    min-height: 44px;
+  }
+  .filters {
+    gap: 8px;
+  }
+
+  /* iOS Safari zooms the page when a field with text smaller than 16px gets focus.
+     !important is deliberate: it must beat the per-component font sizes above it. */
+  :is(input, select, textarea) {
+    font-size: 16px !important;
+  }
+}
+
+/* Touch screens have no real hover, so a tapped card should not stay "lifted" */
+@media (hover: none) {
+  .button:hover,
+  .icon-button:hover,
+  .social-link:hover,
+  .skill-card:hover,
+  .project-card:hover {
+    transform: none;
+  }
+}
+
+/* ---------- 3. Header and floating buttons ---------- */
+@media (max-width: 520px) {
+  .brand {
+    font-size: 18px;
+    gap: 8px;
+  }
+  .nav-inner {
+    gap: 6px;
+  }
+}
+@media (max-width: 360px) {
+  .brand {
+    font-size: 17px;
+  }
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+  }
+  /* Four 44px buttons plus the logo do not fit on a 320px phone; the menu button covers the rest */
+  .palette-trigger {
+    display: none;
+  }
+}
+
+/* Leave room under the last section so the floating "AI Tour" and back-to-top buttons
+   never cover the footer text */
+@media (max-width: 750px) {
+  .site-footer {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ---------- 4. Typography ---------- */
+.body-text,
+.section-description,
+.hero-description,
+.blog-body p {
+  overflow-wrap: break-word; /* a long URL or e-mail address can no longer push the page wider */
+}
+@media (max-width: 750px) {
+  /* Tiny uppercase labels are hard to read on a phone */
+  .image-meta,
+  .tags li {
+    font-size: 0.75rem;
+  }
+  .eyebrow,
+  .status,
+  .portrait-top,
+  .strip-label,
+  .preview-label {
+    font-size: 0.75rem;
+  }
+  .section-title h2 {
+    font-size: clamp(1.95rem, 9vw, 2.6rem); /* stays on 1-3 lines instead of 5 */
+  }
+  .body-text {
+    line-height: 1.65;
+  }
+}
+@media (min-width: 751px) {
+  .body-text,
+  .hero-description {
+    max-width: 68ch; /* comfortable line length on tablets and desktops */
+  }
+}
+
+/* ---------- 5. Images, long content, short screens ---------- */
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+.blog-body :is(img, table, iframe) {
+  max-width: 100%;
+}
+.blog-body table {
+  display: block;
+  overflow-x: auto; /* wide tables scroll inside the article, not the whole page */
+}
+.blog-body :is(h2, h3, h4) {
+  overflow-wrap: break-word;
+}
+.project-dialog {
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+}
+/* Phones turned sideways: the hero must not demand 560px+ of a 360px-tall screen */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero-layout {
+    min-height: 0;
+  }
+  .palette {
+    margin-top: 2vh;
+  }
+}
+
+/* ---------- 6. Very wide screens ---------- */
+@media (min-width: 1600px) {
+  :root {
+    --content-width: 1360px;
+  }
+}

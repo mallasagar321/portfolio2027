@@ -1,0 +1,67 @@
+/* ==========================================================================
+   social.css
+   Social / contact links. SocialLinks.tsx renders the same list in two variants:
+     .socials-icons   – round icon buttons (hero, keeps the hero uncluttered)
+     .socials-labeled – icon + name pills (contact section)
+   ========================================================================== */
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-text .socials {
+  margin-top: 20px;
+}
+
+.contact-section .socials {
+  margin-top: 18px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px; /* comfortable touch target on phones */
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--c151323ad);
+  color: var(--color-muted);
+  font-size: 0.865rem;
+  font-weight: 600;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* Hover / keyboard focus: lift the link and add a soft violet glow */
+.social-link:hover,
+.social-link:focus-visible {
+  color: var(--color-accent);
+  border-color: var(--color-violet-hover);
+  background: var(--c23193b);
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px var(--c8a5cff55);
+}
+
+/* Icon-only variant: a 44 x 44 px circle */
+.socials-icons .social-link {
+  width: 44px;
+  border-radius: 50%;
+}
+
+/* Labeled variant: icon + text in a pill */
+.socials-labeled .social-link {
+  padding-inline: 14px;
+}
+
+@media (max-width: 520px) {
+  .socials-labeled {
+    gap: 8px;
+  }
+}

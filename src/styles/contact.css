@@ -1,0 +1,108 @@
+/* ==========================================================================
+   contact.css
+   Contact section: email link, social links column and the "prepare a draft" form.
+   ========================================================================== */
+
+.contact-section {
+  background: radial-gradient(ellipse at 19% 46%, var(--c19112e), transparent 58%), var(--c0c0c15);
+}
+.contact-section .split {
+  align-items: start;
+}
+.contact-email {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 24px;
+  margin-block: 18px 6px;
+}
+.contact-form,
+.draft {
+  display: grid;
+  gap: 12px;
+}
+.contact-form {
+  padding: 20px;
+}
+.contact-form > .button {
+  justify-self: start;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.contact-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.contact-form :is(input, textarea) {
+  padding: 10px;
+  border: 1px solid var(--c433658);
+  border-radius: 7px;
+  background: var(--c0c0c16);
+  color: var(--color-paper);
+  width: 100%;
+}
+.contact-form :is(input, textarea)::placeholder {
+  color: var(--caaa3bb);
+  font-weight: 400;
+}
+.draft {
+  border-top: 1px solid var(--color-line);
+  padding-top: 14px;
+}
+
+@media (max-width: 520px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+.muted-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Copy-email button next to the address; turns green-ish "Copied!" for a moment */
+.copy-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  align-self: center;
+  padding-inline: 11px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.copy-email:hover {
+  border-color: var(--color-violet-hover);
+}
+.copy-email.is-copied {
+  border-color: #3fae7a;
+  color: #3fae7a;
+}
+
+/* Spam trap field: kept off-screen (not display:none, which some bots detect) */
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Result message under the Send button */
+.form-status.is-success {
+  color: #3fae7a;
+}
+.form-status.is-error {
+  color: #e5706b;
+}

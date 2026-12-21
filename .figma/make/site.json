@@ -1,0 +1,10 @@
+{
+  "description": "Explore Sagar Malla’s portfolio of web development, AI/ML, and IoT projects, skills, education, and experience, with links and contact options for collaborators and employers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

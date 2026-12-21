@@ -1,0 +1,323 @@
+/* ==========================================================================
+   features.css
+   The "stand-out" features:
+   1. Typed role line in the hero          4. Command menu (Ctrl + K)
+   2. Scroll reveal animations             5. Live GitHub repositories
+   3. Scroll progress bar + back-to-top button
+   ========================================================================== */
+
+/* ---------- 1. Typed role line ---------- */
+.hero-role {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 1.7em; /* reserves the line so the layout never jumps while typing */
+  margin-top: 18px;
+  font: 500 1rem var(--font-mono);
+  color: var(--color-accent);
+}
+.hero-role-prompt {
+  opacity: 0.7;
+}
+/* The blinking text cursor after the typed words */
+.typed-caret {
+  width: 2px;
+  height: 1.15em;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--ca47bff);
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- 2. Scroll reveal ----------
+   useReveal() adds .reveal-ready to <html>, then .is-visible to each [data-reveal]
+   element when it enters the screen. We use the separate "translate" property for the
+   movement so it never clashes with the hover "transform" that cards already have. */
+.reveal-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  translate: 0 24px;
+}
+.reveal-ready [data-reveal].is-visible {
+  animation: reveal-up 0.6s ease both;
+}
+/* Neighbouring items in a grid appear one after another */
+.reveal-ready [data-reveal].is-visible:nth-child(3n + 2) {
+  animation-delay: 0.08s;
+}
+.reveal-ready [data-reveal].is-visible:nth-child(3n + 3) {
+  animation-delay: 0.16s;
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ---------- 3. Scroll progress bar and back-to-top button ---------- */
+.scroll-progress {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  height: 3px;
+  pointer-events: none;
+  transform-origin: left;
+  /* --progress is a number from 0 to 1 that ScrollControls.tsx updates while scrolling */
+  transform: scaleX(var(--progress, 0));
+  background: linear-gradient(90deg, var(--c7551e0), var(--cb79aff), var(--c8ca7ff));
+  box-shadow: 0 0 12px var(--c905dff70);
+}
+
+.back-to-top {
+  position: fixed;
+  z-index: 18; /* below the voice assistant (19) so its panel can cover it */
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 66px); /* sits above the AI Tour button */
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--c644b91);
+  border-radius: 50%;
+  background: var(--c1a1330ee);
+  color: var(--color-accent);
+  opacity: 0;
+  translate: 0 10px;
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    translate 0.25s,
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+.back-to-top.is-shown {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+.back-to-top:hover {
+  border-color: var(--color-violet-hover);
+  box-shadow: 0 0 18px var(--c8a5cff55);
+}
+
+/* ---------- 4. Command menu ---------- */
+.palette {
+  position: fixed;
+  inset: 0;
+  margin: 12vh auto auto;
+  width: min(580px, calc(100% - 28px));
+  max-height: min(70dvh, 520px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--c66508f);
+  border-radius: var(--radius-lg);
+  background: var(--c141222);
+  color: var(--color-paper);
+  box-shadow:
+    0 24px 80px var(--c000000aa),
+    0 0 40px var(--c8a5cff33);
+}
+/* Only lay the dialog out as a column while it is open, otherwise it would never hide */
+.palette[open] {
+  display: flex;
+  flex-direction: column;
+}
+.palette::backdrop {
+  background: var(--c080710ca);
+  backdrop-filter: blur(5px);
+}
+.palette kbd {
+  border: 1px solid var(--c46345f);
+  border-radius: 4px;
+  padding: 2px 6px;
+  background: var(--c1b142b);
+  color: var(--ccdbcfc);
+  font: 500 0.65rem var(--font-mono);
+}
+.palette-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-accent);
+}
+.palette-search:focus-within {
+  border-bottom-color: var(--c665090);
+}
+.palette-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-paper);
+  font-size: max(1rem, 16px); /* 16px or more stops iPhones from zooming into the field */
+}
+.palette-search input:focus-visible {
+  outline: none; /* the whole search row shows the focus state instead */
+}
+.palette-list {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+}
+.palette-group {
+  padding: 10px 10px 4px;
+  color: var(--ca79ac1);
+  font: 500 0.65rem var(--font-mono);
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.palette-item svg {
+  color: var(--color-accent);
+}
+.palette-item small {
+  margin-left: auto;
+  color: var(--color-muted);
+  font: 0.7rem var(--font-mono);
+}
+.palette-item[aria-selected="true"] {
+  background: var(--c241a38);
+  color: var(--ce8dafa);
+  box-shadow: inset 0 0 0 1px var(--c665090);
+}
+.palette-footer {
+  min-height: 40px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+/* ---------- 5. Live GitHub repositories ---------- */
+.github-activity {
+  margin-top: 56px;
+  /* This block is added after the data arrives, so it fades in by itself
+     instead of using the scroll-reveal observer (which only sees elements present at load). */
+  animation: reveal-up 0.6s ease both;
+}
+.github-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+}
+.github-heading h3 {
+  margin-top: 6px;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 16px;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast);
+}
+.repo-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--c5f4a8d);
+}
+.repo-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-accent);
+  font: 600 0.95rem var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.repo-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3; /* show at most three lines, then "…" */
+  -webkit-box-orient: vertical;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.repo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: auto;
+  color: var(--ccdbcfc);
+  font: 0.7rem var(--font-mono);
+}
+.repo-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 1100px) {
+  .repo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .back-to-top {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 64px);
+  }
+}
+@media (max-width: 520px) {
+  .repo-grid {
+    grid-template-columns: 1fr;
+  }
+  .palette {
+    margin-top: 8vh;
+  }
+}
+
+/* ---------- PWA notices (install, offline, update) ---------- */
+.pwa-status {
+  position: fixed;
+  z-index: 40;
+  bottom: 18px;
+  left: 18px;
+  display: grid;
+  gap: 8px;
+  max-width: min(420px, calc(100vw - 36px));
+}
+.pwa-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--c644b91);
+  border-radius: var(--radius-md);
+  background: var(--c141222);
+  box-shadow: 0 10px 30px var(--c00000088);
+  font-size: 0.86rem;
+}

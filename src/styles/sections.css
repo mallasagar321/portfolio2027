@@ -1,0 +1,311 @@
+/* ==========================================================================
+   sections.css
+   Styles for the content sections: About ("at a glance"), Skills, AI & Technology,
+   Education / Experience milestones, Beyond the Code (workspace image) and the Footer.
+   ========================================================================== */
+
+.glance {
+  padding: 21px 24px;
+}
+.glance-row {
+  padding: 13px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--color-line);
+}
+.glance-row:last-child {
+  border: 0;
+  padding-bottom: 2px;
+}
+.glance-row small,
+.glance-row strong {
+  display: block;
+}
+.glance-row small {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+.glance-row strong {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+/* Skills: 3 columns on desktop, fewer on smaller screens (see media queries below) */
+.skill-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.skill-card {
+  padding: 20px;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast);
+}
+.skill-card h3,
+.milestone h3 {
+  margin-block: 10px 8px;
+  font-size: 1.23rem;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+/* AI & Technology: glowing panel with a three-step stack on the right */
+.ai-panel {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: clamp(20px, 5vw, 60px);
+  background: radial-gradient(ellipse at 90% 50%, var(--c2d1d49), var(--c151123) 60%, var(--c11111b));
+}
+.ai-panel .text-link {
+  margin-top: 10px;
+}
+.ai-stack {
+  display: grid;
+  gap: 10px;
+}
+.ai-stack li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--c574475);
+  background: var(--c19132bbe);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  font-size: 0.87rem;
+}
+.ai-stack small {
+  margin-left: auto;
+  color: var(--color-accent);
+  font: 0.72rem var(--font-mono);
+  padding-right: 5px;
+}
+.milestone {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+}
+.milestone h3 {
+  margin-block: 4px;
+}
+.milestone-location {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--color-accent);
+}
+.experience-list {
+  display: grid;
+  gap: 12px;
+}
+/* Workspace illustration with a caption fading in from the bottom */
+.workspace {
+  position: relative;
+  width: 100%;
+  min-height: 225px;
+  aspect-ratio: 1.8;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--c181427);
+}
+.workspace img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right;
+  filter: saturate(0.68);
+}
+.workspace figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, var(--c100e1ee8));
+  padding: 27px 13px 13px;
+  color: var(--ceee2fc);
+  font: 0.65rem var(--font-mono);
+  letter-spacing: 0.09em;
+}
+.footer-inner {
+  min-height: 67px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 15px;
+}
+.footer-inner p {
+  color: var(--color-muted);
+  font-size: 0.83rem;
+}
+.footer-inner p span {
+  color: var(--color-accent);
+  padding-inline: 3px;
+}
+
+@media (max-width: 750px) {
+  .ai-panel {
+    grid-template-columns: 1fr;
+  }
+  .skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .skill-grid {
+    gap: 9px;
+  }
+  .paired-grid {
+    grid-template-columns: 1fr;
+  }
+  .skill-card {
+    padding: 14px;
+  }
+  .skill-card h3 {
+    font-size: 1.08rem;
+  }
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-line);
+}
+
+@media (max-width: 350px) {
+  .skill-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.milestone-summary {
+  margin-top: 8px;
+}
+.beyond-tags {
+  margin-top: 20px;
+}
+
+/* ---------- Skills: category filter, level meters ---------- */
+.skill-filters {
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.skill-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 16px;
+}
+.skill-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.skill-list {
+  display: grid;
+  gap: 2px;
+}
+.skill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 8px;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.9rem;
+}
+.skill-name {
+  min-width: 0;
+  color: var(--color-paper);
+}
+/* Three small bars; the first `data-level` of them are filled (the fill grows in when shown) */
+.skill-meter {
+  display: inline-flex;
+  gap: 4px;
+}
+.skill-meter i {
+  width: 18px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-line);
+  transform-origin: left;
+}
+.skill-meter[data-level="1"] i:nth-child(-n + 1),
+.skill-meter[data-level="2"] i:nth-child(-n + 2),
+.skill-meter[data-level="3"] i:nth-child(-n + 3) {
+  background: linear-gradient(90deg, var(--c7551e0), var(--cb79aff));
+}
+.reveal-ready .skill-grid.is-visible .skill-meter i {
+  animation: meter-grow 0.7s ease both;
+}
+.reveal-ready .skill-grid.is-visible .skill-meter i:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.reveal-ready .skill-grid.is-visible .skill-meter i:nth-child(3) {
+  animation-delay: 0.2s;
+}
+@keyframes meter-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Vertical timeline (Education and Experience) ---------- */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  margin-top: 30px;
+  padding-left: 22px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 17px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--c7551e0), var(--color-line));
+}
+.timeline-item {
+  position: relative;
+  padding-left: 30px;
+}
+.timeline-dot {
+  position: absolute;
+  top: 18px;
+  left: -22px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--c443367);
+  border-radius: 50%;
+  background: var(--c211736);
+  color: var(--color-accent);
+}
+.timeline-card {
+  padding: 20px;
+}
+.timeline-card h3 {
+  margin-block: 8px 4px;
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.timeline-unlisted {
+  margin-top: 18px;
+  padding-left: 52px;
+}
+@media (max-width: 520px) {
+  .timeline-item {
+    padding-left: 24px;
+  }
+}
