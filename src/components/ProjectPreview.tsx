@@ -53,7 +53,7 @@ export default function ProjectPreview({ project }: { project: Project }) {
                 <small>Fresh picks for every season.</small>
                 <em>Shop the harvest ↗</em>
               </div>
-              <img src="/orange-hub.webp" loading="lazy" alt="" />
+              <img src="./orange-hub.webp" loading="lazy" alt="" />
             </div>
           ) : isAltitude ? (
             <div className="altitude-mock">
