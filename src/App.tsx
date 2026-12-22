@@ -10,7 +10,6 @@ import Education from "./components/Education";
 import Experience from "./components/Experience";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
-import PwaStatus from "./components/PwaStatus";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
 import ScrollControls from "./components/ScrollControls";
@@ -55,7 +54,6 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <PwaStatus />
       <VoiceTour ref={voiceTour} />
       <CommandPalette
         open={paletteOpen}
