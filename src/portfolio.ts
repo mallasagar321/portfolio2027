@@ -14,9 +14,9 @@ export const profile = {
   role: "Computer Engineering Graduate",
   // Put your photograph at public/profile.webp. Until the file exists the site
   // automatically shows the illustrated placeholder instead.
-  photo: "/profile.webp",
+  photo: "./profile.webp",
   // PDF kept in public/. Replace the file (same name) to update the download.
-  resume: "/Sagar_Malla_Resume.pdf",
+  resume: "./Sagar_Malla_Resume.pdf",
   email,
   socials: [
     { name: "GitHub", icon: "github", url: "https://github.com/mallasagar321" },
